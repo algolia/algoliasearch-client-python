@@ -1,3 +1,12 @@
+## [4.53.1](https://github.com/algolia/algoliasearch-client-python/compare/4.53.0...4.53.1)
+
+- [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [4828557271](https://github.com/algolia/api-clients-automation/commit/4828557271) fix(specs): add allowReRankingOnPersonalization to search params ([#7330](https://github.com/algolia/api-clients-automation/pull/7330)) by [@Fluf22](https://github.com/Fluf22/)
+- [d69da33a7e](https://github.com/algolia/api-clients-automation/commit/d69da33a7e) fix(specs): add deprecated pendingTask to getTask response ([#7395](https://github.com/algolia/api-clients-automation/pull/7395)) by [@kai687](https://github.com/kai687/)
+- [90f6d4bce7](https://github.com/algolia/api-clients-automation/commit/90f6d4bce7) fix(clients): never move the tmp index in replaceAllObjectsWithTransformation when ingestion fails ([#7397](https://github.com/algolia/api-clients-automation/pull/7397)) by [@Fluf22](https://github.com/Fluf22/)
+- [d3bbecb0ff](https://github.com/algolia/api-clients-automation/commit/d3bbecb0ff) chore(deps): dependencies 2026-11-02 ([#7211](https://github.com/algolia/api-clients-automation/pull/7211)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [0e7ae7fe7c](https://github.com/algolia/api-clients-automation/commit/0e7ae7fe7c) fix(python): retry every host when all of them are marked down ([#7442](https://github.com/algolia/api-clients-automation/pull/7442)) by [@tomaionescu](https://github.com/tomaionescu/)
+
 ## [4.53.0](https://github.com/algolia/algoliasearch-client-python/compare/4.52.0...4.53.0)
 
 - [27351e7432](https://github.com/algolia/api-clients-automation/commit/27351e7432) chore(specs): add description for Composition run response ([#7315](https://github.com/algolia/api-clients-automation/pull/7315)) by [@ClaraMuller](https://github.com/ClaraMuller/)
