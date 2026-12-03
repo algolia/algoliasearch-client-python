@@ -128,6 +128,7 @@ _ALIASES = {
     "automatic_facet_filters": "automaticFacetFilters",
     "automatic_optional_facet_filters": "automaticOptionalFacetFilters",
     "allow_re_ranking_on_personalization": "allowReRankingOnPersonalization",
+    "disable_neural_search": "disableNeuralSearch",
 }
 
 
@@ -271,6 +272,8 @@ class ConsequenceParams(BaseModel):
     automatic_optional_facet_filters: Optional[AutomaticFacetFilters] = None
     allow_re_ranking_on_personalization: Optional[bool] = None
     """ Whether [Dynamic Re-Ranking](https://www.algolia.com/doc/guides/algolia-ai/re-ranking) runs concurrently with Personalization.  Dynamic Re-Ranking isn't applied when `distinct` > 1, even if `allowReRankingOnPersonalization` is `true`.  """
+    disable_neural_search: Optional[bool] = None
+    """ Whether to disable NeuralSearch for this search. """
 
     model_config = ConfigDict(
         strict=False,
