@@ -19,6 +19,7 @@ else:
 
 
 from algoliasearch.composition.models.composition_behavior import CompositionBehavior
+from algoliasearch.composition.models.composition_metadata import CompositionMetadata
 
 _ALIASES = {
     "object_id": "objectID",
@@ -26,6 +27,7 @@ _ALIASES = {
     "description": "description",
     "behavior": "behavior",
     "sorting_strategy": "sortingStrategy",
+    "metadata": "_metadata",
 }
 
 
@@ -47,6 +49,7 @@ class Composition(BaseModel):
     behavior: CompositionBehavior
     sorting_strategy: Optional[Dict[str, str]] = None
     """ A mapping of sorting labels to the indices (or replicas) that implement those sorting rules. When the composition is run, the API ignores a sorting index that is unrelated to the targeted indices. The response reports it in the `errors` field. Each key is the label your frontend sends at runtime (for example, \"Price (asc)\"), and each value is the name of the index that should be queried when that label is selected.  When a request includes a \"sortBy\" parameter, the platform looks up the corresponding index in this mapping and uses it to execute the query. The main targeted index is replaced with the sorting strategy index it is mapped to.  Up to 20 sorting strategies can be defined.  """
+    metadata: Optional[CompositionMetadata] = None
 
     model_config = ConfigDict(
         strict=False,
@@ -86,6 +89,11 @@ class Composition(BaseModel):
         obj["behavior"] = (
             CompositionBehavior.from_dict(obj["behavior"])
             if obj.get("behavior") is not None
+            else None
+        )
+        obj["_metadata"] = (
+            CompositionMetadata.from_dict(obj["_metadata"])
+            if obj.get("_metadata") is not None
             else None
         )
 

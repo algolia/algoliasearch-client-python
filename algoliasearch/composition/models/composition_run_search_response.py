@@ -25,6 +25,7 @@ from algoliasearch.composition.models.composition_run_applied_rules import (
 _ALIASES = {
     "object_id": "objectID",
     "applied_rules": "appliedRules",
+    "nb_inner_queries": "nbInnerQueries",
 }
 
 
@@ -40,6 +41,8 @@ class CompositionRunSearchResponse(BaseModel):
     object_id: str
     """ The objectID of the composition which generated this result set. """
     applied_rules: Optional[List[CompositionRunAppliedRules]] = None
+    nb_inner_queries: Optional[int] = None
+    """ Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.  """
 
     model_config = ConfigDict(
         strict=False,

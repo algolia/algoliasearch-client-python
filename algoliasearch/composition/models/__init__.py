@@ -27,6 +27,7 @@ from .composition import Composition
 from .composition_behavior import CompositionBehavior
 from .composition_id_ranking_info import CompositionIdRankingInfo
 from .composition_injection_behavior import CompositionInjectionBehavior
+from .composition_metadata import CompositionMetadata
 from .composition_multifeed_behavior import CompositionMultifeedBehavior
 from .composition_rule import CompositionRule
 from .composition_rule_consequence import CompositionRuleConsequence
@@ -158,6 +159,7 @@ __all__ = (
     "CompositionBehavior",
     "CompositionIdRankingInfo",
     "CompositionInjectionBehavior",
+    "CompositionMetadata",
     "CompositionMultifeedBehavior",
     "CompositionRule",
     "CompositionRuleConsequence",
