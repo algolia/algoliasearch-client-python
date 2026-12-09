@@ -65,6 +65,9 @@ from .recommend_updated_at_response import RecommendUpdatedAtResponse
 from .recommendations_hit import RecommendationsHit
 from .recommendations_request import RecommendationsRequest
 from .recommendations_results import RecommendationsResults
+from .recommended_for_you_model import RecommendedForYouModel
+from .recommended_for_you_query import RecommendedForYouQuery
+from .recommended_for_you_query_parameters import RecommendedForYouQueryParameters
 from .redirect import Redirect
 from .redirect_rule_index_data import RedirectRuleIndexData
 from .redirect_rule_index_metadata import RedirectRuleIndexMetadata
@@ -154,6 +157,9 @@ __all__ = (
     "RecommendationsHit",
     "RecommendationsRequest",
     "RecommendationsResults",
+    "RecommendedForYouModel",
+    "RecommendedForYouQuery",
+    "RecommendedForYouQueryParameters",
     "Redirect",
     "RedirectRuleIndexData",
     "RedirectRuleIndexMetadata",
