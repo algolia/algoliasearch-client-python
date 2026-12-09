@@ -9,7 +9,7 @@ from __future__ import annotations
 from json import loads
 from re import match
 from sys import version_info
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
@@ -27,6 +27,7 @@ _ALIASES = {
     "alternatives": "alternatives",
     "context": "context",
     "filters": "filters",
+    "exclude_contexts": "excludeContexts",
 }
 
 
@@ -48,6 +49,8 @@ class Condition(BaseModel):
     """ An additional restriction that only triggers the rule, when the search has the same value as `ruleContexts` parameter. For example, if `context: mobile`, the rule is only triggered when the search request has a matching `ruleContexts: mobile`. A rule context must only contain alphanumeric characters.  """
     filters: Optional[str] = None
     """ Filters that trigger the rule.  You can add filters using the syntax `facet:value` so that the rule is triggered, when the specific filter is selected. You can use `filters` on its own or combine it with the `pattern` parameter. You can't combine multiple filters with `OR` and you can't use numeric filters.  """
+    exclude_contexts: Optional[List[str]] = None
+    """ Rule contexts that stop the condition from matching.  If the search's `ruleContexts` include one of these values, the condition doesn't match, even if `context` matches. Requires `context`.  """
 
     @field_validator("context")
     def context_validate_regular_expression(cls, value):
