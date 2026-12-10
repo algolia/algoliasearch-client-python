@@ -20,6 +20,7 @@ else:
 
 _ALIASES = {
     "output": "output",
+    "probabilities": "probabilities",
 }
 
 
@@ -33,6 +34,8 @@ class TaskResponse(BaseModel):
     """
 
     output: Dict[str, object]
+    probabilities: Optional[Dict[str, object]] = None
+    """ Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field. """
 
     model_config = ConfigDict(
         strict=False,

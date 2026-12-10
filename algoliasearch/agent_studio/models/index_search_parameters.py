@@ -20,6 +20,7 @@ else:
 
 from algoliasearch.agent_studio.models.boolean_param import BooleanParam
 from algoliasearch.agent_studio.models.facets_param import FacetsParam
+from algoliasearch.agent_studio.models.filters_param import FiltersParam
 from algoliasearch.agent_studio.models.number_param import NumberParam
 from algoliasearch.agent_studio.models.string_array_param import StringArrayParam
 from algoliasearch.agent_studio.models.text_param import TextParam
@@ -33,6 +34,7 @@ _ALIASES = {
     "distinct": "distinct",
     "facets": "facets",
     "custom": "custom",
+    "filters": "filters",
 }
 
 
@@ -53,6 +55,7 @@ class IndexSearchParameters(BaseModel):
     distinct: Optional[BooleanParam] = None
     facets: Optional[FacetsParam] = None
     custom: Optional[Dict[str, object]] = None
+    filters: Optional[FiltersParam] = None
 
     model_config = ConfigDict(
         strict=False,
@@ -118,6 +121,11 @@ class IndexSearchParameters(BaseModel):
         obj["facets"] = (
             FacetsParam.from_dict(obj["facets"])
             if obj.get("facets") is not None
+            else None
+        )
+        obj["filters"] = (
+            FiltersParam.from_dict(obj["filters"])
+            if obj.get("filters") is not None
             else None
         )
 

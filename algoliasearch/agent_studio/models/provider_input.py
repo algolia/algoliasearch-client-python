@@ -38,9 +38,9 @@ from algoliasearch.agent_studio.models.vertex_ai_provider_input import (
 from algoliasearch.agent_studio.models.xai_provider_input import XAIProviderInput
 
 
-class ProviderInputNullable(BaseModel):
+class ProviderInput(BaseModel):
     """
-    ProviderInputNullable
+    ProviderInput
     """
 
     oneof_schema_1_validator: Optional[OpenAIProviderInput] = Field(default=None)
@@ -119,16 +119,13 @@ class ProviderInputNullable(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
-        """Create an instance of ProviderInputNullable from a JSON string"""
+        """Create an instance of ProviderInput from a JSON string"""
         return cls.from_json(dumps(obj))
 
     @classmethod
-    def from_json(cls, json_str: Optional[str]) -> Self:
+    def from_json(cls, json_str: str) -> Self:
         """Returns the object represented by the json string"""
         instance = cls.model_construct()
-        if json_str is None:
-            return instance
-
         error_messages = []
 
         try:
@@ -181,7 +178,7 @@ class ProviderInputNullable(BaseModel):
             error_messages.append(str(e))
 
         raise ValueError(
-            "No match found when deserializing the JSON string into ProviderInputNullable with oneOf schemas: AnthropicProviderInput, AzureOpenAIProviderInput, BaseProviderInput, MistralProviderInput, OpenAICompatibleProviderInput, OpenAIProviderInput, VertexAIProviderInput, XAIProviderInput. Details: "
+            "No match found when deserializing the JSON string into ProviderInput with oneOf schemas: AnthropicProviderInput, AzureOpenAIProviderInput, BaseProviderInput, MistralProviderInput, OpenAICompatibleProviderInput, OpenAIProviderInput, VertexAIProviderInput, XAIProviderInput. Details: "
             + ", ".join(error_messages)
         )
 

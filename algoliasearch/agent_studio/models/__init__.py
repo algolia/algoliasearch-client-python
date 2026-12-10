@@ -79,6 +79,7 @@ from .facets_union import FacetsUnion
 from .feedback_creation_request import FeedbackCreationRequest
 from .feedback_response import FeedbackResponse
 from .feedback_update_request import FeedbackUpdateRequest
+from .filters_param import FiltersParam
 from .forwarded_props import ForwardedProps
 from .function_call_agui import FunctionCallAGUI
 from .google_service_account_key import GoogleServiceAccountKey
@@ -129,7 +130,7 @@ from .pagination_metadata import PaginationMetadata
 from .provider_authentication_create import ProviderAuthenticationCreate
 from .provider_authentication_patch import ProviderAuthenticationPatch
 from .provider_authentication_response import ProviderAuthenticationResponse
-from .provider_input_nullable import ProviderInputNullable
+from .provider_input import ProviderInput
 from .provider_name import ProviderName
 from .query_type import QueryType
 from .re_ranking_apply_filter_union import ReRankingApplyFilterUnion
@@ -260,6 +261,7 @@ __all__ = (
     "FeedbackCreationRequest",
     "FeedbackResponse",
     "FeedbackUpdateRequest",
+    "FiltersParam",
     "ForwardedProps",
     "FunctionCallAGUI",
     "GoogleServiceAccountKey",
@@ -306,7 +308,7 @@ __all__ = (
     "ProviderAuthenticationCreate",
     "ProviderAuthenticationPatch",
     "ProviderAuthenticationResponse",
-    "ProviderInputNullable",
+    "ProviderInput",
     "ProviderName",
     "QueryType",
     "ReRankingApplyFilterUnion",
