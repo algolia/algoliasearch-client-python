@@ -1,3 +1,7 @@
+## [4.55.0](https://github.com/algolia/algoliasearch-client-python/compare/4.54.0...4.55.0)
+
+- [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
+
 ## [4.54.0](https://github.com/algolia/algoliasearch-client-python/compare/4.53.1...4.54.0)
 
 - [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
