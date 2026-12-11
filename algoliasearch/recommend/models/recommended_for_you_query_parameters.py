@@ -32,6 +32,9 @@ _ALIASES = {
     "analytics": "analytics",
     "click_analytics": "clickAnalytics",
     "analytics_tags": "analyticsTags",
+    "enable_rules": "enableRules",
+    "rule_contexts": "ruleContexts",
+    "get_ranking_info": "getRankingInfo",
 }
 
 
@@ -59,6 +62,12 @@ class RecommendedForYouQueryParameters(BaseModel):
     """ Whether to include a `queryID` attribute in the response. The query ID is a unique identifier for a search query and is required for tracking [click and conversion events](https://www.algolia.com/doc/guides/sending-events/getting-started).  """
     analytics_tags: Optional[List[str]] = None
     """ Tags to apply to the query for [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments). """
+    enable_rules: Optional[bool] = None
+    """ Whether to enable rules. """
+    rule_contexts: Optional[List[str]] = None
+    """ Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.  """
+    get_ranking_info: Optional[bool] = None
+    """ Whether the search response should include detailed ranking information. """
 
     model_config = ConfigDict(
         strict=False,
