@@ -29,6 +29,7 @@ from .composition_id_ranking_info import CompositionIdRankingInfo
 from .composition_injection_behavior import CompositionInjectionBehavior
 from .composition_metadata import CompositionMetadata
 from .composition_multifeed_behavior import CompositionMultifeedBehavior
+from .composition_passthrough_behavior import CompositionPassthroughBehavior
 from .composition_rule import CompositionRule
 from .composition_rule_consequence import CompositionRuleConsequence
 from .composition_rules_batch_params import CompositionRulesBatchParams
@@ -55,7 +56,9 @@ from .facet_ordering import FacetOrdering
 from .facet_stats import FacetStats
 from .feed_injection import FeedInjection
 from .feed_params import FeedParams
+from .feed_passthrough import FeedPassthrough
 from .feed_request import FeedRequest
+from .feed_result import FeedResult
 from .get_task_response import GetTaskResponse
 from .highlight_result import HighlightResult
 from .highlight_result_option import HighlightResultOption
@@ -85,6 +88,7 @@ from .injection_main_recommend_source import InjectionMainRecommendSource
 from .injection_main_search import InjectionMainSearch
 from .injection_main_search_source import InjectionMainSearchSource
 from .injection_main_source import InjectionMainSource
+from .inner_feed_id import InnerFeedID
 from .inside_bounding_box import InsideBoundingBox
 from .list_compositions_response import ListCompositionsResponse
 from .main_injection_query_parameters import MainInjectionQueryParameters
@@ -98,6 +102,10 @@ from .numeric_filters import NumericFilters
 from .optional_filters import OptionalFilters
 from .optional_words import OptionalWords
 from .params import Params
+from .passthrough import Passthrough
+from .passthrough_external_provider import PassthroughExternalProvider
+from .passthrough_result import PassthroughResult
+from .passthrough_source import PassthroughSource
 from .personalization import Personalization
 from .processing_error import ProcessingError
 from .query_type import QueryType
@@ -161,6 +169,7 @@ __all__ = (
     "CompositionInjectionBehavior",
     "CompositionMetadata",
     "CompositionMultifeedBehavior",
+    "CompositionPassthroughBehavior",
     "CompositionRule",
     "CompositionRuleConsequence",
     "CompositionRulesBatchParams",
@@ -187,7 +196,9 @@ __all__ = (
     "FacetStats",
     "FeedInjection",
     "FeedParams",
+    "FeedPassthrough",
     "FeedRequest",
+    "FeedResult",
     "GetTaskResponse",
     "HighlightResult",
     "HighlightResultOption",
@@ -217,6 +228,7 @@ __all__ = (
     "InjectionMainSearch",
     "InjectionMainSearchSource",
     "InjectionMainSource",
+    "InnerFeedID",
     "InsideBoundingBox",
     "ListCompositionsResponse",
     "MainInjectionQueryParameters",
@@ -230,6 +242,10 @@ __all__ = (
     "OptionalFilters",
     "OptionalWords",
     "Params",
+    "Passthrough",
+    "PassthroughExternalProvider",
+    "PassthroughResult",
+    "PassthroughSource",
     "Personalization",
     "ProcessingError",
     "QueryType",

@@ -24,11 +24,14 @@ from algoliasearch.composition.models.composition_injection_behavior import (
 from algoliasearch.composition.models.composition_multifeed_behavior import (
     CompositionMultifeedBehavior,
 )
+from algoliasearch.composition.models.composition_passthrough_behavior import (
+    CompositionPassthroughBehavior,
+)
 
 
 class CompositionBehavior(BaseModel):
     """
-    An object containing either an `injection` or `multifeed` behavior schema, but not both.
+    An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
     """
 
     oneof_schema_1_validator: Optional[CompositionInjectionBehavior] = Field(
@@ -39,12 +42,20 @@ class CompositionBehavior(BaseModel):
         default=None
     )
 
+    oneof_schema_3_validator: Optional[CompositionPassthroughBehavior] = Field(
+        default=None
+    )
+
     actual_instance: Union[
-        CompositionInjectionBehavior, CompositionMultifeedBehavior, None
+        CompositionInjectionBehavior,
+        CompositionMultifeedBehavior,
+        CompositionPassthroughBehavior,
+        None,
     ] = None
     one_of_schemas: Set[str] = {
         "CompositionInjectionBehavior",
         "CompositionMultifeedBehavior",
+        "CompositionPassthroughBehavior",
     }
 
     def __init__(self, *args, **kwargs) -> None:
@@ -64,7 +75,13 @@ class CompositionBehavior(BaseModel):
     @model_serializer
     def unwrap_actual_instance(
         self,
-    ) -> Union[CompositionInjectionBehavior, CompositionMultifeedBehavior, Self, None]:
+    ) -> Union[
+        CompositionInjectionBehavior,
+        CompositionMultifeedBehavior,
+        CompositionPassthroughBehavior,
+        Self,
+        None,
+    ]:
         """
         Unwraps the `actual_instance` when calling the `to_json` method.
         """
@@ -93,9 +110,17 @@ class CompositionBehavior(BaseModel):
             return instance
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        try:
+            instance.actual_instance = CompositionPassthroughBehavior.from_json(
+                json_str
+            )
+
+            return instance
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         raise ValueError(
-            "No match found when deserializing the JSON string into CompositionBehavior with oneOf schemas: CompositionInjectionBehavior, CompositionMultifeedBehavior. Details: "
+            "No match found when deserializing the JSON string into CompositionBehavior with oneOf schemas: CompositionInjectionBehavior, CompositionMultifeedBehavior, CompositionPassthroughBehavior. Details: "
             + ", ".join(error_messages)
         )
 
@@ -115,7 +140,10 @@ class CompositionBehavior(BaseModel):
         self,
     ) -> Optional[
         Union[
-            Dict[str, Any], CompositionInjectionBehavior, CompositionMultifeedBehavior
+            Dict[str, Any],
+            CompositionInjectionBehavior,
+            CompositionMultifeedBehavior,
+            CompositionPassthroughBehavior,
         ]
     ]:
         """Returns the dict representation of the actual instance"""

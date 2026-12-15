@@ -21,8 +21,8 @@ else:
 from algoliasearch.composition.models.compositions_search_response import (
     CompositionsSearchResponse,
 )
+from algoliasearch.composition.models.feed_result import FeedResult
 from algoliasearch.composition.models.processing_error import ProcessingError
-from algoliasearch.composition.models.search_results_item import SearchResultsItem
 
 _ALIASES = {
     "compositions": "compositions",
@@ -41,8 +41,8 @@ class SearchResponse(BaseModel):
     """
 
     compositions: Optional[CompositionsSearchResponse] = None
-    results: List[SearchResultsItem]
-    """ Search results. """
+    results: List[FeedResult]
+    """ Search result sets or provider payloads, in feed order. """
     errors: Optional[List[ProcessingError]] = None
     """ Non-critical errors encountered while processing the request that may have affected the returned results (for example, an external provider failure that fell back to another result set). """
 
@@ -87,7 +87,7 @@ class SearchResponse(BaseModel):
             else None
         )
         obj["results"] = (
-            [SearchResultsItem.from_dict(_item) for _item in obj["results"]]
+            [FeedResult.from_dict(_item) for _item in obj["results"]]
             if obj.get("results") is not None
             else None
         )
