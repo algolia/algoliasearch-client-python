@@ -127,6 +127,7 @@ from .paginated_provider_authentications_response import (
 )
 from .paginated_secret_keys_response import PaginatedSecretKeysResponse
 from .pagination_metadata import PaginationMetadata
+from .prompt_shortcut_response import PromptShortcutResponse
 from .provider_authentication_create import ProviderAuthenticationCreate
 from .provider_authentication_patch import ProviderAuthenticationPatch
 from .provider_authentication_response import ProviderAuthenticationResponse
@@ -305,6 +306,7 @@ __all__ = (
     "PaginatedProviderAuthenticationsResponse",
     "PaginatedSecretKeysResponse",
     "PaginationMetadata",
+    "PromptShortcutResponse",
     "ProviderAuthenticationCreate",
     "ProviderAuthenticationPatch",
     "ProviderAuthenticationResponse",

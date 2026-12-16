@@ -2219,6 +2219,9 @@ class AgentStudioClient:
                 description="Filter by ephemeral (not retained) conversations; omit to include both."
             ),
         ] = None,
+        x_algolia_secure_user_token: Annotated[
+            Optional[StrictStr], Field(description="The X-Algolia-Secure-User-Token.")
+        ] = None,
         request_options: Optional[Union[dict, RequestOptions]] = None,
     ) -> ApiResponse[str]:
         """
@@ -2235,6 +2238,8 @@ class AgentStudioClient:
         :type end_date: str
         :param ephemeral: Filter by ephemeral (not retained) conversations; omit to include both.
         :type ephemeral: bool
+        :param x_algolia_secure_user_token: The X-Algolia-Secure-User-Token.
+        :type x_algolia_secure_user_token: str
         :param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
         :return: Returns the raw algoliasearch 'APIResponse' object.
         """
@@ -2250,6 +2255,7 @@ class AgentStudioClient:
             )
 
         _query_parameters: Dict[str, Any] = {}
+        _headers: Dict[str, str] = {}
 
         if start_date is not None:
             _query_parameters["startDate"] = start_date
@@ -2258,6 +2264,9 @@ class AgentStudioClient:
         if ephemeral is not None:
             _query_parameters["ephemeral"] = ephemeral
 
+        if x_algolia_secure_user_token is not None:
+            _headers["x-algolia-secure-user-token"] = x_algolia_secure_user_token
+
         return await self._transporter.request(
             verb=Verb.GET,
             path="/agent-studio/1/agents/{agentId}/conversations/export".replace(
@@ -2265,6 +2274,7 @@ class AgentStudioClient:
             ),
             request_options=self._request_options.merge(
                 query_parameters=_query_parameters,
+                headers=_headers,
                 user_request_options=request_options,
             ),
             use_read_transporter=False,
@@ -2291,6 +2301,9 @@ class AgentStudioClient:
                 description="Filter by ephemeral (not retained) conversations; omit to include both."
             ),
         ] = None,
+        x_algolia_secure_user_token: Annotated[
+            Optional[StrictStr], Field(description="The X-Algolia-Secure-User-Token.")
+        ] = None,
         request_options: Optional[Union[dict, RequestOptions]] = None,
     ) -> List[ConversationFullResponse]:
         """
@@ -2307,11 +2320,18 @@ class AgentStudioClient:
         :type end_date: str
         :param ephemeral: Filter by ephemeral (not retained) conversations; omit to include both.
         :type ephemeral: bool
+        :param x_algolia_secure_user_token: The X-Algolia-Secure-User-Token.
+        :type x_algolia_secure_user_token: str
         :param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
         :return: Returns the deserialized response in a 'List[ConversationFullResponse]' result object.
         """
         resp = await self.export_conversations_with_http_info(
-            agent_id, start_date, end_date, ephemeral, request_options
+            agent_id,
+            start_date,
+            end_date,
+            ephemeral,
+            x_algolia_secure_user_token,
+            request_options,
         )
         return resp.deserialize(List[ConversationFullResponse], resp.raw_data)
 
@@ -6225,6 +6245,9 @@ class AgentStudioClientSync:
                 description="Filter by ephemeral (not retained) conversations; omit to include both."
             ),
         ] = None,
+        x_algolia_secure_user_token: Annotated[
+            Optional[StrictStr], Field(description="The X-Algolia-Secure-User-Token.")
+        ] = None,
         request_options: Optional[Union[dict, RequestOptions]] = None,
     ) -> ApiResponse[str]:
         """
@@ -6241,6 +6264,8 @@ class AgentStudioClientSync:
         :type end_date: str
         :param ephemeral: Filter by ephemeral (not retained) conversations; omit to include both.
         :type ephemeral: bool
+        :param x_algolia_secure_user_token: The X-Algolia-Secure-User-Token.
+        :type x_algolia_secure_user_token: str
         :param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
         :return: Returns the raw algoliasearch 'APIResponse' object.
         """
@@ -6256,6 +6281,7 @@ class AgentStudioClientSync:
             )
 
         _query_parameters: Dict[str, Any] = {}
+        _headers: Dict[str, str] = {}
 
         if start_date is not None:
             _query_parameters["startDate"] = start_date
@@ -6264,6 +6290,9 @@ class AgentStudioClientSync:
         if ephemeral is not None:
             _query_parameters["ephemeral"] = ephemeral
 
+        if x_algolia_secure_user_token is not None:
+            _headers["x-algolia-secure-user-token"] = x_algolia_secure_user_token
+
         return self._transporter.request(
             verb=Verb.GET,
             path="/agent-studio/1/agents/{agentId}/conversations/export".replace(
@@ -6271,6 +6300,7 @@ class AgentStudioClientSync:
             ),
             request_options=self._request_options.merge(
                 query_parameters=_query_parameters,
+                headers=_headers,
                 user_request_options=request_options,
             ),
             use_read_transporter=False,
@@ -6297,6 +6327,9 @@ class AgentStudioClientSync:
                 description="Filter by ephemeral (not retained) conversations; omit to include both."
             ),
         ] = None,
+        x_algolia_secure_user_token: Annotated[
+            Optional[StrictStr], Field(description="The X-Algolia-Secure-User-Token.")
+        ] = None,
         request_options: Optional[Union[dict, RequestOptions]] = None,
     ) -> List[ConversationFullResponse]:
         """
@@ -6313,11 +6346,18 @@ class AgentStudioClientSync:
         :type end_date: str
         :param ephemeral: Filter by ephemeral (not retained) conversations; omit to include both.
         :type ephemeral: bool
+        :param x_algolia_secure_user_token: The X-Algolia-Secure-User-Token.
+        :type x_algolia_secure_user_token: str
         :param request_options: The request options to send along with the query, they will be merged with the transporter base parameters (headers, query params, timeouts, etc.). (optional)
         :return: Returns the deserialized response in a 'List[ConversationFullResponse]' result object.
         """
         resp = self.export_conversations_with_http_info(
-            agent_id, start_date, end_date, ephemeral, request_options
+            agent_id,
+            start_date,
+            end_date,
+            ephemeral,
+            x_algolia_secure_user_token,
+            request_options,
         )
         return resp.deserialize(List[ConversationFullResponse], resp.raw_data)
 
